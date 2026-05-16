@@ -3,31 +3,49 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Dados do Produto</title>
     </head>
-    <body>
+    <body class="container">
         <h1>Dados do Produto</h1>
         <%
             Produto p = (Produto) request.getAttribute("produto");
             String acao = (p == null) ? "incluir" : "alterar";
         %>
-        <form action="ServletProdutoFC" method="post">
+        <form action="ServletProdutoFC" method="post" class="form">
             <input type="hidden" name="acao" value="<%= acao%>">
             <% if (p != null) {%>
-            <input type="hidden" name="codigo" value="<%= p.getCodigo()%>">
-            <% }%>
+            <div class="mb-3">
+                <input type="hidden" name="codigo" class="form-control" value="<%= p.getCodigo()%>">
+            </div>
+            <% }
+                String botao = (p != null) ? "Alterar Produto" : "Adicionar Produto";
+            %>
 
-            <label>Nome:</label>
-            <input type="text" name="nome" value="<%= (p != null) ? p.getNome() : ""%>">
+            <div class="mb-3">
+                <label class="form-label">Nome:</label>
+            </div>
+            <div class="mb-3">
+                <input type="text" name="nome" class="form-control" value="<%= (p != null) ? p.getNome() : ""%>">
+            </div>
 
-            <label>Quantidade:</label>
-            <input type="number" name="quantidade" value="<%= (p != null) ? p.getQuantidade() : ""%>">
+            <div class="mb-3">
+                <label class="form-label">Quantidade:</label>
+            </div>
+            <div class="mb-3">
+                <input type="number" name="quantidade" class="form-control" value="<%= (p != null) ? p.getQuantidade() : ""%>">
+            </div>
 
-            <label>Preço de Venda:</label>
-            <input type="text" name="precoVenda" value="<%= (p != null) ? p.getPrecoVenda() : ""%>"><br>
+            <div class="mb-3">
+                <label class="form-label">Preço de Venda:</label>
+            </div>
+            <div class="mb-3">
+                <input type="text" name="precoVenda" class="form-control" value="<%= (p != null) ? p.getPrecoVenda() : ""%>"><br>
+            </div>
 
-            <input type="submit" value="<%= (p == null) ? "Adicionar Produto" : "Alterar Produto"%>">
+                <button type="submit" class="btn btn-success"><%=botao%></button>
         </form>
     </body>
 </html>
